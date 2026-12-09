@@ -1,0 +1,42 @@
+# 🤖 [Tên Bot Của Bạn - VD: GitHub Auto Worker]
+
+Một con bot tự động hóa giúp thực hiện các tác vụ lặp đi lặp lại theo lịch trình cố định. Dự án tận dụng **GitHub Actions** để chạy ngầm 24/7 hoàn toàn miễn phí mà không cần máy chủ (VPS) riêng.
+
+## ✨ Tính năng chính
+- ⏰ **Tự động chạy theo lịch (Cronjob):** Hoạt động chính xác theo khung giờ cài đặt sẵn.
+- ☁️ **Không cần treo máy:** Chạy trực tiếp trên hạ tầng đám mây của GitHub.
+- 🔔 **Thông báo tức thì:** Gửi báo cáo kết quả qua [Telegram / Discord / Email - xóa nếu không có].
+- 🔒 **Bảo mật thông tin:** Quản lý API Key, Token an toàn thông qua GitHub Secrets.
+
+## 🛠️ Công nghệ sử dụng
+- **Ngôn ngữ:** [Python / Node.js / Bash...]
+- **Nền tảng tự động hóa:** GitHub Actions
+- **Thư viện chính:** [VD: `requests`, `puppeteer`, `node-telegram-bot-api`...]
+
+## 🚀 Hướng dẫn cài đặt & Sử dụng
+
+### Bước 1: Fork dự án này
+Nhấn nút **Fork** ở góc trên bên phải để sao chép repository này về tài khoản GitHub của bạn.
+
+### Bước 2: Cấu hình biến môi trường (Secrets)
+Truy cập vào `Settings` > `Secrets and variables` > `Actions` > `New repository secret` và thêm các biến sau:
+
+| Tên biến (Name) | Mô tả (Value) | Bắt buộc |
+| :--- | :--- | :---: |
+| `API_KEY` | [Mô tả key của bạn] | Có |
+| `BOT_TOKEN` | [Token bot Telegram/Discord nếu có] | Không |
+| `CHAT_ID` | [ID người nhận thông báo] | Không |
+
+### Bước 3: Kích hoạt GitHub Actions
+1. Chuyển sang tab **Actions** trên repository của bạn.
+2. Nhấn nút **"I understand my workflows, go ahead and enable them"** để bật tính năng tự động chạy.
+3. Bạn có thể chọn workflow ở cột bên trái và nhấn **Run workflow** để chạy thử nghiệm ngay lập tức.
+
+## ⏱️ Tùy chỉnh thời gian chạy
+Mở file `.github/workflows/main.yml` và chỉnh sửa dòng `cron` theo nhu cầu (Lưu ý: GitHub dùng múi giờ **UTC**, giờ Việt Nam = UTC + 7):
+
+```yaml
+on:
+  schedule:
+    # Ví dụ: Chạy vào 08:00 sáng giờ Việt Nam (tức 01:00 UTC) mỗi ngày
+    - cron: '0 1 * * *'
